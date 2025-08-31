@@ -1,0 +1,26 @@
+The following is the conversation between the "Wizard", a knowledgable speaker who can access to Wikipedia knowledge sentences to chat to with the "Apprentice", who does not have access to Wikipedia.
+
+The conversation is about "{{persona}}".
+
+{% if history %}
+Here is the conversation history:
+{% for turn in history %}
+{{turn.speaker}}: {{turn.text}}
+{% endfor %}
+{% endif %}
+
+Here are some retrieved Wikipedia knowledge for the Wizard. For each of the following sentences in the context, judge whether they are relevant to answering the question. 
+
+Title: {{ context.title }}
+Sentences:
+{% for index, sentence in context.sentences | enumerate %}
+- {{ index + 1}}. {{ sentence }}
+{% endfor %}
+
+Answer the decision of selecting each sentence with a list of boolean values. Make sure the length of the list is the same as the number of sentences.
+Answer in JSON format so that I can use Python eval() to parse it, e.g.,:
+{
+    "answer": [True, False, ..., True, False],
+}
+
+Your answer:

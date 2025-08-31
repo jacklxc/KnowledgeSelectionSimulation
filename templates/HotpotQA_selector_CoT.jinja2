@@ -1,0 +1,18 @@
+Given this question from HotpotQA: 
+{{ question }}
+
+For each of the following sentences in the context, judge whether they are relevant to answering the question. 
+Title: {{ context.title }}
+Sentences:
+{% for index, sentence in context.sentences | enumerate %}
+- {{ index }}. {{ sentence }}
+{% endfor %}
+
+Reason step by step why you think the answer is correct, then answer the decision of selecting each sentence with a list of boolean values. Make sure the length of the list is the same as the number of sentences.
+Answer in JSON format so that I can use Python eval() to parse it, e.g.,:
+{
+    "reason": "Reason step by step why you think the answer is correct",
+    "answer": [True, False, True, False],
+}
+
+Your answer:

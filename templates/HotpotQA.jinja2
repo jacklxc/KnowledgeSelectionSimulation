@@ -1,0 +1,14 @@
+Answer this question from HotpotQA with a response that is as short as possible, e.g. one word: 
+{{ question }}
+
+{% if context %}
+Use the following support evidence to answer: 
+{% for evidence in context %}
+Title: {{ evidence.title }}
+Sentences:
+{% for sentence in evidence.sentences %}
+- {{ sentence }}
+{% endfor %}
+
+{% endfor %}
+{% endif %}

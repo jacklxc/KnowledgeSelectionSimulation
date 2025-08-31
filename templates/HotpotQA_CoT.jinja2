@@ -1,0 +1,19 @@
+Answer this question from HotpotQA: 
+{{ question }}
+
+{% if context %}
+Use the following support evidence to answer: 
+{% for evidence in context %}
+Title: {{ evidence.title }}
+Sentences:
+{% for sentence in evidence.sentences %}
+- {{ sentence }}
+{% endfor %}
+
+{% endfor %}
+{% endif %}
+
+Reason step by step why you think the answer is correct, then answer the question with a response that is as short as possible, e.g. one word. 
+Answer format:
+<reason> Your reasoning here. </reason>
+<answer> Your answer here </answer>
